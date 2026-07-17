@@ -2,7 +2,7 @@
 
 import 'package:dio/dio.dart';
 import 'package:student_manager/core/services/api_client.dart';
-import 'package:student_manager/features/students/models/student.dart';
+import 'package:student_manager/features/class/students/models/student.dart';
 
 class StudentServices {
   final Dio _dio = ApiClient.dio;

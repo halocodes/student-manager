@@ -6,8 +6,9 @@ import 'package:student_manager/core/constants/border_radius.dart';
 import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/constants/textstyles.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
-import 'package:student_manager/features/students/models/student.dart';
-import 'package:student_manager/features/students/state/student_provider.dart';
+import 'package:student_manager/features/class/students/models/student.dart';
+import 'package:student_manager/features/class/students/state/student_provider.dart';
+import 'package:student_manager/widgets/app_back_button.dart';
 import 'package:student_manager/widgets/app_button.dart';
 import 'package:student_manager/widgets/app_dialog.dart';
 import 'package:student_manager/widgets/app_success_dialog.dart';
@@ -31,6 +32,11 @@ class StudentDetailsScreen extends StatelessWidget {
         child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          Row(
+            children: [
+              AppBackButton(),
+            ],
+          ),
            Align(
                   alignment: AlignmentGeometry.center,
                   child: CircleAvatar(radius: 60,
@@ -95,7 +101,9 @@ Row(children: [
     isLoading: provider.isDeleting,
     text: 'Delete', onPressed: (){
     showDialog(context: context, builder: (ctx){
-      return DeleteStudentDialog(studentName: student.name, onDelete: ()async{
+      return DeleteDialog(
+        title: 'Delete Student',
+        studentName: student.name, onDelete: ()async{
                       Navigator.pop(context);
 
        final success = await provider.deleteStudent(student.id!);

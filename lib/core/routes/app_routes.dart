@@ -1,14 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:student_manager/features/auth/screens/login.dart';
 import 'package:student_manager/features/auth/screens/register.dart';
+import 'package:student_manager/features/class/classes/screens/add_class.dart';
+import 'package:student_manager/features/class/classes/screens/class_details.dart';
+import 'package:student_manager/features/class/classes/screens/classes.dart';
+import 'package:student_manager/features/class/classes/screens/edit_class.dart';
 import 'package:student_manager/features/dashboard/dashboard_screen.dart';
 import 'package:student_manager/features/profile/profile_screen.dart';
 import 'package:student_manager/features/settings/setting_screen.dart';
 import 'package:student_manager/features/splash/splash_screen.dart';
-import 'package:student_manager/features/students/screens/add_student.dart';
-import 'package:student_manager/features/students/screens/edit_student.dart';
-import 'package:student_manager/features/students/screens/student_details_screen.dart';
-import 'package:student_manager/features/students/screens/students_screen.dart';
+import 'package:student_manager/features/class/students/screens/add_student.dart';
+import 'package:student_manager/features/class/students/screens/edit_student.dart';
+import 'package:student_manager/features/class/students/screens/student_details_screen.dart';
+import 'package:student_manager/features/class/students/screens/students_screen.dart';
 import 'package:student_manager/features/wrapper/wrapper.dart';
 
 class AppRoutes {
@@ -36,6 +40,16 @@ class AppRoutes {
 
   static const wrapper = '/wrapper';
 
+  static const classes = '/classes';
+
+  static const addClass = '/add-class';
+
+  static const editClass = '/edit-class';
+
+  static const classDetails = '/class-details';
+
+
+
   static Map<String, WidgetBuilder> routes = {
     splash: (_) => const SplashScreen(),
 
@@ -58,6 +72,14 @@ class AppRoutes {
     settings: (_) => const SettingScreen(),
 
     wrapper: (_) => const Wrapper(),
+
+    classes: (_) => const Classes(),
+
+    addClass: (_) => const AddClass(),
+
+    editClass: (_) => const EditClass(),
+
+    classDetails: (_) => const ClassDetails(),
 
   };
 }

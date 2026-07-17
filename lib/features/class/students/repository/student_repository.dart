@@ -1,5 +1,5 @@
-import 'package:student_manager/features/students/models/student.dart';
-import 'package:student_manager/features/students/services/student_services.dart';
+import 'package:student_manager/features/class/students/models/student.dart';
+import 'package:student_manager/features/class/students/services/student_services.dart';
 
 class StudentRepository {
   final StudentServices _service = StudentServices();

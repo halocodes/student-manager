@@ -9,8 +9,9 @@ import 'package:student_manager/core/constants/appspacing.dart';
 import 'package:student_manager/core/constants/border_radius.dart';
 import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
-import 'package:student_manager/features/students/models/student.dart';
-import 'package:student_manager/features/students/state/student_provider.dart';
+import 'package:student_manager/features/class/students/models/student.dart';
+import 'package:student_manager/features/class/students/state/student_provider.dart';
+import 'package:student_manager/widgets/app_back_button.dart';
 import 'package:student_manager/widgets/app_button.dart';
 import 'package:student_manager/widgets/app_drop_down.dart';
 import 'package:student_manager/widgets/app_success_dialog.dart';
@@ -155,6 +156,11 @@ void dispose() {
               child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                 Row(
+            children: [
+              AppBackButton(),
+            ],
+          ),
                   Align(
                     alignment: AlignmentGeometry.center,
                     child: Stack(children: [
@@ -332,7 +338,7 @@ void dispose() {
                             showDialog(context: context, builder: (ctx){
                               return  AppSuccessDialog(title: 'Student Updated', message: 'Student information updated successfully');
                             });
-                            
+
                         }else{
                         if (!context.mounted) return;
                           final messenger = ScaffoldMessenger.of(context);

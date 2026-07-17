@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:student_manager/core/constants/appcolors.dart';
 import 'package:student_manager/widgets/app_button.dart';
 
-class DeleteStudentDialog extends StatelessWidget {
-  const DeleteStudentDialog({
+class DeleteDialog extends StatelessWidget {
+  const DeleteDialog({
     super.key,
     required this.studentName,
     required this.onDelete,
+    required this.title
   });
 
   final String studentName;
   final VoidCallback onDelete;
+
+  final String title;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +41,7 @@ class DeleteStudentDialog extends StatelessWidget {
             const SizedBox(height: 20),
 
             Text(
-              'Delete Student?',
+              title,
               style: theme.textTheme.titleLarge?.copyWith(
                 fontWeight: FontWeight.w700,
               ),

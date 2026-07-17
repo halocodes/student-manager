@@ -4,8 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:student_manager/core/constants/appspacing.dart';
 import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
-import 'package:student_manager/features/students/state/student_provider.dart';
+import 'package:student_manager/features/class/students/state/student_provider.dart';
 import 'package:student_manager/widgets/app_text_field.dart';
+import 'package:student_manager/widgets/is_loading_more.dart';
 import 'package:student_manager/widgets/student_tile.dart';
 
 class StudentsScreen extends StatefulWidget {
@@ -29,11 +30,10 @@ final ScrollController _scrollController = ScrollController();
 @override
   void initState() {
     super.initState();
-
   _scrollController.addListener((){
     final provider = context.read<StudentProvider>();
 
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200 && !provider.isLoading && provider.hasMore) {
+    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200 && !provider.isLoadingMore && !provider.isLoading && provider.hasMore) {
       provider.fetchStudents();
     }
   });
@@ -66,7 +66,7 @@ final ScrollController _scrollController = ScrollController();
                   Expanded(
                     child: AppTextField(
                                       prefixIcon: Icons.search,
-                                      labelText: 'Search Students...',
+                                      hintText: 'Search Students...',
                                       onChanged: provider.searchStudent,
                                     ),
                   ),
@@ -74,7 +74,7 @@ final ScrollController _scrollController = ScrollController();
                   GestureDetector(onTap: () {
                      Navigator.of(context).pushNamed('/add-student');
                   },
-                   child: Container(height: 56, width: 60, decoration: BoxDecoration(color: context.theme.primaryColor, borderRadius: BorderRadius.circular(12)), child: Icon(Icons.add, color: context.color.surface,),))
+                   child: Container(height: 60, width: 60, decoration: BoxDecoration(color: context.theme.primaryColor, borderRadius: BorderRadius.circular(200)), child: Icon(Icons.add, color: context.color.surface,),))
                 ],),
                 
                 const SizedBox(height: AppSpacing.md),
@@ -127,13 +127,17 @@ final ScrollController _scrollController = ScrollController();
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: provider.filteredStudents.length,
+      itemCount: provider.filteredStudents.length + (provider.isLoadingMore ? 1 : 0),
       itemBuilder: (ctx, index) {
+
+        if (index == provider.filteredStudents.length) {
+            return const AppLoadingMore();
+        }
         final student = provider.filteredStudents[index];
 
         return StudentTile(
           name: student.name,
-          studentId: student.id!,
+          // studentId: student.id!,
           grade: student.grade,
           image: student.imageUrl != null
               ? AssetImage(student.imageUrl!)

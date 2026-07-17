@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:student_manager/core/utils/error_handler.dart';
-import 'package:student_manager/features/students/models/student.dart';
-import 'package:student_manager/features/students/repository/student_repository.dart';
+import 'package:student_manager/features/class/students/models/student.dart';
+import 'package:student_manager/features/class/students/repository/student_repository.dart';
 
 class StudentProvider extends ChangeNotifier {
   final StudentRepository _repository = StudentRepository();
@@ -34,14 +34,16 @@ bool hasMore = true;
     bool refresh = false,
   }
   ) async{
+
+    final bool isFirstLoad = students.isEmpty;
   try {
 
-    // if (students.isEmpty) {
-    //  isLoading = true;
-    // }else {
-    //   isLoadingMore = true;
-    // }
-    isLoading = true;
+    if (isFirstLoad) {
+     isLoading = true;
+    }else {
+      isLoadingMore = true;
+    }
+
     error = null;
     notifyListeners();
 
@@ -73,11 +75,12 @@ if (!hasMore && !refresh) return false;
     error = ErrorHandler.errorMessages(e);
     return false;
   }finally{
-  //  if (students.isEmpty) {
-  //   isLoading = false;
-  // } else {
-  //   isLoadingMore = false;
-  // }
+
+   if (isFirstLoad) {
+    isLoading = false;
+  } else {
+    isLoadingMore = false;
+  }
   isLoading = false;
     notifyListeners();
     }
@@ -135,7 +138,7 @@ Future<bool> updateStudent(Student student) async{
     notifyListeners();
     await _repository.updateStudent(student);
     await fetchStudents(refresh: true);
-    
+
     return true;
   }on DioException catch (e) {
    error = ErrorHandler.errorMessages(e);

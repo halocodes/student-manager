@@ -4,7 +4,7 @@ import 'package:student_manager/core/extensions/context_extension.dart';
 import 'package:student_manager/features/dashboard/dashboard_screen.dart';
 import 'package:student_manager/features/profile/profile_screen.dart';
 import 'package:student_manager/features/settings/setting_screen.dart';
-import 'package:student_manager/features/students/screens/students_screen.dart';
+import 'package:student_manager/features/class/students/screens/students_screen.dart';
 
 class Wrapper extends StatefulWidget {
   const Wrapper({super.key});

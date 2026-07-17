@@ -46,7 +46,7 @@ class AppTheme {
 
   contentPadding: const EdgeInsets.symmetric(
     horizontal: 16,
-    vertical: 20,
+    vertical: 16,
   ),
 
   border: OutlineInputBorder(

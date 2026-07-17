@@ -7,7 +7,7 @@ import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/constants/textstyles.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
 import 'package:student_manager/core/routes/app_routes.dart';
-import 'package:student_manager/features/students/state/student_provider.dart';
+import 'package:student_manager/features/class/students/state/student_provider.dart';
 import 'package:student_manager/widgets/app_card.dart';
 import 'package:student_manager/widgets/student_tile.dart';
 import 'package:student_manager/widgets/student_tile_shimmer.dart';
@@ -81,10 +81,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       value: provider.allStudents.length.toString(),
                       onTap: () =>  Navigator.of(context).pushNamed('/students')
                     ),
-                    const AppCard(
+                     AppCard(
                       icon: Icons.class_,
                       title: 'Classes',
                       value: '12',
+                      onTap: (){
+                        Navigator.pushNamed(context, '/classes');
+                      },
                     ),
                     const AppCard(
                       icon: Icons.person_add,
@@ -184,7 +187,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
         return StudentTile(
           name: student.name,
-          studentId: student.id.toString(),
+          // studentId: student.id.toString(),
           grade: student.grade,
           image: student.imageUrl != null
               ? AssetImage(student.imageUrl!)

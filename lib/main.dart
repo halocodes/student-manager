@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:student_manager/core/routes/app_routes.dart';
-import 'package:student_manager/features/students/state/student_provider.dart';
+import 'package:student_manager/features/class/students/state/student_provider.dart';
 import 'package:student_manager/theme/apptheme.dart';
 
 void main() {

@@ -8,8 +8,8 @@ import 'package:student_manager/core/constants/appspacing.dart';
 import 'package:student_manager/core/constants/border_radius.dart';
 import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
-import 'package:student_manager/features/students/models/student.dart';
-import 'package:student_manager/features/students/state/student_provider.dart';
+import 'package:student_manager/features/class/students/models/student.dart';
+import 'package:student_manager/features/class/students/state/student_provider.dart';
 import 'package:student_manager/widgets/app_button.dart';
 import 'package:student_manager/widgets/app_drop_down.dart';
 import 'package:student_manager/widgets/app_success_dialog.dart';
@@ -165,7 +165,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                   AppTextField(
                     controller: fullNameController,
-                    labelText: 'Enter full name',
+                    labelText: 'Full Name',
+                    hintText: 'Enter full name',
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Full name is required';
@@ -184,7 +185,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                   AppTextField(
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
-                    labelText: 'Enter email',
+                    labelText: 'Email',
+                    hintText: 'Enter email',
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Email is required';
@@ -207,7 +209,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                   AppTextField(
                     controller: phoneController,
                     keyboardType: TextInputType.phone,
-                    labelText: 'Enter phone number',
+                    labelText: 'Phone Number',
+                    hintText: 'Enter phone number',
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Phone number is required';
@@ -231,7 +234,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                   AppTextField(
                     controller: addressController,
-                    labelText: 'Enter your address',
+                    labelText: 'Address',
+                    hintText: 'Enter your address',
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Address is required';
@@ -248,7 +252,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
                   AppTextField(
                     controller: guardianController,
-                    labelText: 'Enter your guardian name',
+                    labelText: 'Guardian Name',
+                    hintText: 'Enter your guardian name',
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Guardian name is required';
@@ -267,7 +272,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                   AppTextField(
                     controller: dobController,
                     readOnly: true,
-                    labelText: 'Date of Birth',
+                    labelText: 'Date Of Birth',
+                    hintText: 'Choose your date of birth',
                     suffixIcon: IconButton(
                       onPressed: _pickDobDate,
                       icon: Icon(
@@ -290,6 +296,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                     controller: dJController,
                     readOnly: true,
                     labelText: 'Date Joined',
+                    hintText: 'Date Joined',
                     suffixIcon: IconButton(
                       onPressed: _pickDjDate,
                       icon: Icon(
@@ -310,7 +317,8 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                   AppDropdown(
                     value: selectedGrade,
                     items: items,
-                    labelText: 'Select class',
+                    labelText: 'Select grade',
+                    hintText: 'Select grade',
                     validator: (value) {
                       if (value == null) {
                         return 'Please select a class';
