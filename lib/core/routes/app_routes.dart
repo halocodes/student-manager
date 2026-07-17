@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+import 'package:student_manager/features/auth/screens/login.dart';
+import 'package:student_manager/features/auth/screens/register.dart';
+import 'package:student_manager/features/dashboard/dashboard_screen.dart';
+import 'package:student_manager/features/profile/profile_screen.dart';
+import 'package:student_manager/features/settings/setting_screen.dart';
+import 'package:student_manager/features/splash/splash_screen.dart';
+import 'package:student_manager/features/students/screens/add_student.dart';
+import 'package:student_manager/features/students/screens/edit_student.dart';
+import 'package:student_manager/features/students/screens/student_details_screen.dart';
+import 'package:student_manager/features/students/screens/students_screen.dart';
+import 'package:student_manager/features/wrapper/wrapper.dart';
+
+class AppRoutes {
+  AppRoutes._();
+
+  static const splash = '/';
+
+  static const login = '/login';
+
+  static const register = '/register';
+
+  static const dashboard = '/dashboard';
+
+  static const students = '/students';
+
+  static const addStudent = '/add-student';
+
+  static const studentDetails = '/student-details';
+
+  static const editStudent = '/edit-student';
+
+  static const profile = '/profile';
+
+  static const settings = '/settings';
+
+  static const wrapper = '/wrapper';
+
+  static Map<String, WidgetBuilder> routes = {
+    splash: (_) => const SplashScreen(),
+
+    login: (_) => const Login(),
+
+    register: (_) => const Register(),
+
+    dashboard: (_) => const DashboardScreen(),
+
+    students: (_) => const StudentsScreen(),
+
+    addStudent: (_) => const AddStudentScreen(),
+
+    studentDetails: (_) => const StudentDetailsScreen(),
+
+    editStudent: (_) => const EditStudentScreen(),
+
+    profile: (_) => const ProfileScreen(),
+
+    settings: (_) => const SettingScreen(),
+
+    wrapper: (_) => const Wrapper(),
+
+  };
+}
