@@ -30,6 +30,7 @@ class Register extends StatelessWidget {
       AppTextField(
   controller: TextEditingController(),
   labelText: 'First Name',
+  hintText: 'Enter first name',
   prefixIcon: Icons.email_outlined,
   keyboardType: TextInputType.emailAddress,
 ),
@@ -40,6 +41,7 @@ class Register extends StatelessWidget {
     AppTextField(
   controller: TextEditingController(),
   labelText: 'Last Name',
+  hintText: 'Enter your last name',
   prefixIcon: Icons.email_outlined,
   keyboardType: TextInputType.emailAddress,
 ),
@@ -49,6 +51,7 @@ class Register extends StatelessWidget {
    AppTextField(
   controller: TextEditingController(),
   labelText: 'Email',
+  hintText: 'Enter your email',
   prefixIcon: Icons.email_outlined,
   keyboardType: TextInputType.emailAddress,
 ),
@@ -58,7 +61,9 @@ class Register extends StatelessWidget {
 
  AppTextField(
   controller: TextEditingController(),
-  hintText: 'Password',
+  labelText: 'Password',
+
+  hintText: 'Enter your password',
   prefixIcon: Icons.lock_outline,
   obscureText: true,
 ),
@@ -68,7 +73,8 @@ class Register extends StatelessWidget {
 
        AppTextField(
   controller: TextEditingController(),
-  hintText: 'Confirm Password',
+  labelText: 'Confirm Password',
+  hintText: 'Confirm your password',
   prefixIcon: Icons.lock_outline,
   obscureText: true,
 ),

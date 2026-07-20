@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:student_manager/core/constants/appcolors.dart';
 
 class AppTextField extends StatelessWidget {
   const AppTextField({
@@ -54,38 +55,42 @@ class AppTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-         if (labelText != null) ...[
-      Padding(
-        padding: const EdgeInsets.only(left: 6),
-        child: Text(
-          labelText!,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: theme.colorScheme.onSurface,
+        if (labelText != null) ...[
+          Padding(
+            padding: const EdgeInsets.only(left: 6),
+            child: Text(
+              labelText!,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: theme.colorScheme.onSurface,
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
+
+        TextFormField(
+          controller: controller,
+          keyboardType: keyboardType,
+          obscureText: obscureText,
+          validator: validator,
+          readOnly: readOnly,
+          enabled: enabled,
+          onChanged: onChanged,
+          onTap: onTap,
+          textInputAction: textInputAction,
+          maxLines: maxLines,
+          style: theme.textTheme.bodyLarge,
+          decoration: InputDecoration(
+            hintText: hintText,
+            prefixIcon: prefixIcon != null
+                ? Icon(prefixIcon, color: AppColors.textSecondary)
+                : null,
+            suffixIcon: suffixIcon,
           ),
         ),
-      ),
-        const SizedBox(height: 8),
       ],
-
-       TextFormField(
-        controller: controller,
-        keyboardType: keyboardType,
-        obscureText: obscureText,
-        validator: validator,
-        readOnly: readOnly,
-        enabled: enabled,
-        onChanged: onChanged,
-        onTap: onTap,
-        textInputAction: textInputAction,
-        maxLines: maxLines,
-        style: theme.textTheme.bodyLarge,
-        decoration: InputDecoration(
-          hintText: hintText,
-          prefixIcon: prefixIcon != null ? Icon(prefixIcon) : null,
-          suffixIcon: suffixIcon,
-        ),)
-      ]);
+    );
   }
 }

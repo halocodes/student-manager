@@ -26,7 +26,7 @@ class StudentTile extends StatelessWidget {
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
-      elevation: 0,
+      elevation: 0.02,
       child: InkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,

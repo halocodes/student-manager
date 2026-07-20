@@ -5,6 +5,7 @@ import 'package:student_manager/core/constants/appspacing.dart';
 import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
 import 'package:student_manager/features/class/students/state/student_provider.dart';
+import 'package:student_manager/widgets/app_back_button.dart';
 import 'package:student_manager/widgets/app_text_field.dart';
 import 'package:student_manager/widgets/is_loading_more.dart';
 import 'package:student_manager/widgets/student_tile.dart';
@@ -17,66 +18,80 @@ class StudentsScreen extends StatefulWidget {
 }
 
 class _StudentsScreenState extends State<StudentsScreen> {
+  final ScrollController _scrollController = ScrollController();
 
-final ScrollController _scrollController = ScrollController();
-
-@override
+  @override
   void dispose() {
     super.dispose();
     _scrollController.dispose();
   }
 
-
-@override
+  @override
   void initState() {
     super.initState();
-  _scrollController.addListener((){
-    final provider = context.read<StudentProvider>();
+    _scrollController.addListener(() {
+      final provider = context.read<StudentProvider>();
 
-    if (_scrollController.position.pixels >= _scrollController.position.maxScrollExtent - 200 && !provider.isLoadingMore && !provider.isLoading && provider.hasMore) {
-      provider.fetchStudents();
-    }
-  });
+      if (_scrollController.position.pixels >=
+              _scrollController.position.maxScrollExtent - 200 &&
+          !provider.isLoadingMore &&
+          !provider.isLoading &&
+          provider.hasMore) {
+        provider.fetchStudents();
+      }
+    });
   }
-
 
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<StudentProvider>();
 
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: AppPadding.page,
-          child: LiquidPullToRefresh(
-            onRefresh: () => provider.fetchStudents(refresh: true),
-            color: context.color.primary,
-            backgroundColor: Colors.white,
-            height: 80,
-            springAnimationDurationInMilliseconds: 500,
-            showChildOpacityTransition: true,
+      body: LiquidPullToRefresh(
+        onRefresh: () => provider.fetchStudents(refresh: true),
+        color: context.color.primary,
+        backgroundColor: Colors.white,
+        height: 100,
+        springAnimationDurationInMilliseconds: 500,
+        showChildOpacityTransition: true,
+        child: SafeArea(
+          child: Padding(
+            padding: AppPadding.page,
+
             child: ListView(
               controller: _scrollController,
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                SizedBox(height: 10,),
+                Row(children: [AppBackButton()]),
+                SizedBox(height: 20),
                 Row(
                   spacing: 10,
                   children: [
-                  Expanded(
-                    child: AppTextField(
-                                      prefixIcon: Icons.search,
-                                      hintText: 'Search Students...',
-                                      onChanged: provider.searchStudent,
-                                    ),
-                  ),
+                    Expanded(
+                      child: AppTextField(
+                        prefixIcon: Icons.search,
+                        hintText: 'Search Students...',
+                        onChanged: provider.searchStudent,
+                      ),
+                    ),
 
-                  GestureDetector(onTap: () {
-                     Navigator.of(context).pushNamed('/add-student');
-                  },
-                   child: Container(height: 60, width: 60, decoration: BoxDecoration(color: context.theme.primaryColor, borderRadius: BorderRadius.circular(200)), child: Icon(Icons.add, color: context.color.surface,),))
-                ],),
-                
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).pushNamed('/add-student');
+                      },
+                      child: Container(
+                        height: 60,
+                        width: 60,
+                        decoration: BoxDecoration(
+                          color: context.theme.primaryColor,
+                          borderRadius: BorderRadius.circular(200),
+                        ),
+                        child: Icon(Icons.add, color: context.color.surface),
+                      ),
+                    ),
+                  ],
+                ),
+
                 const SizedBox(height: AppSpacing.md),
 
                 _buildContent(provider, context),
@@ -88,50 +103,38 @@ final ScrollController _scrollController = ScrollController();
     );
   }
 
-  Widget _buildContent(
-    StudentProvider provider,
-    BuildContext context,
-  ) {
+  Widget _buildContent(StudentProvider provider, BuildContext context) {
     if (provider.isLoading) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 100),
-        child: Center(
-          child: CircularProgressIndicator(),
-        ),
+        child: Center(child: CircularProgressIndicator()),
       );
     }
 
     if (provider.error != null) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 100),
-          child: Center(
-            child: Text(
-              provider.error!,
-              textAlign: TextAlign.center,
-            ),
-          ),
-        );
+        child: Center(
+          child: Text(provider.error!, textAlign: TextAlign.center),
+        ),
+      );
     }
 
     if (provider.filteredStudents.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 100),
-        child: Center(
-          child: Text(
-            'No students found',
-          ),
-        ),
+        child: Center(child: Text('No students found')),
       );
     }
 
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: provider.filteredStudents.length + (provider.isLoadingMore ? 1 : 0),
+      itemCount:
+          provider.filteredStudents.length + (provider.isLoadingMore ? 1 : 0),
       itemBuilder: (ctx, index) {
-
         if (index == provider.filteredStudents.length) {
-            return const AppLoadingMore();
+          return const AppLoadingMore();
         }
         final student = provider.filteredStudents[index];
 
@@ -143,16 +146,12 @@ final ScrollController _scrollController = ScrollController();
               ? AssetImage(student.imageUrl!)
               : null,
           onTap: () {
-            Navigator.of(context).pushNamed(
-              '/student-details',
-              arguments: student,
-            );
+            Navigator.of(
+              context,
+            ).pushNamed('/student-details', arguments: student);
           },
           child: student.imageUrl == null
-              ? const Icon(
-                  Icons.person,
-                  size: 40,
-                )
+              ? const Icon(Icons.person, size: 40)
               : null,
         );
       },

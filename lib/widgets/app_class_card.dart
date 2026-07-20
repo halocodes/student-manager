@@ -27,15 +27,15 @@ class AppClassCard extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(18),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: .05),
-              blurRadius: 16,
-              offset: const Offset(0, 6),
+              color: Colors.black.withValues(alpha: .09),
+              blurRadius: 1,
+              offset: const Offset(0, 1),
             ),
           ],
         ),
@@ -46,8 +46,8 @@ class AppClassCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 9),
               child: Container(
-                height: 58,
-                width: 58,
+                height: 60,
+                width: 60,
                 decoration: const BoxDecoration(
                   color: Color(0xff635BFF),
                   shape: BoxShape.circle,
@@ -70,12 +70,12 @@ class AppClassCard extends StatelessWidget {
                     title,
                     style: const TextStyle(
                       letterSpacing: -1,
-                      fontSize: 26,
+                      fontSize: 23,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
 
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 10),
 
                   Row(
                     children: [
@@ -90,7 +90,7 @@ class AppClassCard extends StatelessWidget {
                         child: Text(
                           teacherName,
                           style: TextStyle(
-                            fontSize: 16,
+                            fontSize: 15,
                             color: AppColors.textSecondary,
                             fontWeight: FontWeight.w500,
                           ),
@@ -99,12 +99,11 @@ class AppClassCard extends StatelessWidget {
                     ],
                   ),
 
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
 
                   RichText(
                     text: TextSpan(
                       style: const TextStyle(
-                        fontSize: 18,
                         fontWeight: FontWeight.w600,
                       ),
                       children: [
@@ -112,14 +111,14 @@ class AppClassCard extends StatelessWidget {
                           text: "$currentStudents  /  $totalStudents",
                           style: const TextStyle(
                             letterSpacing: -1,
-                            fontSize: 17,
+                            fontSize: 14,
                             color: AppColors.primary
                           ),
                         ),
                         const TextSpan(
                           text: " Students",
                           style: TextStyle(
-                            fontSize: 17,
+                            fontSize: 14,
                             color: AppColors.textSecondary,
                             fontWeight: FontWeight.w500,
                           ),
@@ -137,7 +136,7 @@ class AppClassCard extends StatelessWidget {
               padding: EdgeInsets.only(top: 32),
               child: Icon(
                 Icons.chevron_right_rounded,
-                size: 32,
+                size: 26,
                 color: Colors.black54,
               ),
             ),

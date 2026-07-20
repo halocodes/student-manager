@@ -31,7 +31,8 @@ class Login extends StatelessWidget {
 
       AppTextField(
   controller: TextEditingController(),
-  labelText: 'Enter',
+  labelText: 'Email',
+  hintText: 'Enter your email',
   prefixIcon: Icons.email_outlined,
   keyboardType: TextInputType.emailAddress,
 ),
@@ -40,7 +41,8 @@ class Login extends StatelessWidget {
       AppSpacing.xl,),
  AppTextField(
   controller: TextEditingController(),
-  hintText: 'Password',
+  labelText: 'Password',
+  hintText: 'Enter your password',
   prefixIcon: Icons.lock_outline,
   obscureText: true,
 ),

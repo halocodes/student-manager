@@ -18,12 +18,7 @@ class StudentInfoCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: AppTextStyle.headline3.copyWith(
-            fontSize: 15,
-          ),
-        ),
+        Text(title, style: AppTextStyle.headline3.copyWith(fontSize: 15)),
         const SizedBox(height: 5),
         Card(
           elevation: 0,
@@ -55,24 +50,19 @@ class StudentInfoCard extends StatelessWidget {
                               ),
                               const SizedBox(width: 8),
                             ],
-                            Text(
-                              item.label,
-                              style: theme.textTheme.bodyMedium,
-                            ),
-                         const Spacer(),
+                            Text(item.label, style: theme.textTheme.bodyMedium),
+                            const Spacer(),
                             if (item.suffixIcon != null)
-                          Icon(
-                            item.suffixIcon,
-                            size: 17,
-                          ),
+                              Icon(item.suffixIcon, size: 17),
 
-                        if (item.switchValue != null)
-                          Switch(
-                           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            value: item.switchValue!,
-                            onChanged: item.onChanged,
-                            activeThumbColor: Colors.green,
-                          ),
+                            if (item.switchValue != null)
+                              Switch(
+                                materialTapTargetSize:
+                                    MaterialTapTargetSize.shrinkWrap,
+                                value: item.switchValue!,
+                                onChanged: item.onChanged,
+                                activeThumbColor: Colors.green,
+                              ),
                           ],
                         ),
                       ),
@@ -103,7 +93,7 @@ class InfoItem {
     this.suffixIcon,
     this.onTap,
     this.switchValue,
-    this.onChanged
+    this.onChanged,
   });
 
   final String label;
@@ -113,5 +103,4 @@ class InfoItem {
   final bool? switchValue;
   final void Function(bool)? onChanged;
   final void Function()? onTap;
-
 }

@@ -7,7 +7,7 @@ class DeleteDialog extends StatelessWidget {
     super.key,
     required this.studentName,
     required this.onDelete,
-    required this.title
+    required this.title,
   });
 
   final String studentName;
@@ -20,9 +20,7 @@ class DeleteDialog extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -65,17 +63,23 @@ class DeleteDialog extends StatelessWidget {
                 Expanded(
                   child: AppButton(
                     foregroundColor: AppColors.textPrimary,
-                    backgroundColor: AppColors.surface, text: 'Cancel', onPressed: (){
-                    Navigator.of(context).pop();
-                  })
+                    backgroundColor: AppColors.surface,
+                    text: 'Cancel',
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
                 ),
 
                 const SizedBox(width: 14),
 
                 Expanded(
-                  child:AppButton(
+                  child: AppButton(
                     foregroundColor: AppColors.surface,
-                    backgroundColor: theme.colorScheme.error, text: 'Delete', onPressed: onDelete)
+                    backgroundColor: theme.colorScheme.error,
+                    text: 'Delete',
+                    onPressed: onDelete,
+                  ),
                 ),
               ],
             ),

@@ -5,6 +5,10 @@ import 'package:student_manager/features/class/classes/screens/add_class.dart';
 import 'package:student_manager/features/class/classes/screens/class_details.dart';
 import 'package:student_manager/features/class/classes/screens/classes.dart';
 import 'package:student_manager/features/class/classes/screens/edit_class.dart';
+import 'package:student_manager/features/class/teachers/screens/add_teacher.dart';
+import 'package:student_manager/features/class/teachers/screens/edit_teacher.dart';
+import 'package:student_manager/features/class/teachers/screens/teacher_details.dart';
+import 'package:student_manager/features/class/teachers/screens/teachers.dart';
 import 'package:student_manager/features/dashboard/dashboard_screen.dart';
 import 'package:student_manager/features/profile/profile_screen.dart';
 import 'package:student_manager/features/settings/setting_screen.dart';
@@ -48,7 +52,13 @@ class AppRoutes {
 
   static const classDetails = '/class-details';
 
+  static const teachers = '/teachers';
 
+  static const addTeacher = '/add-teacher';
+
+  static const editTeacher = '/edit-teacher';
+
+  static const teacherDetails = '/teacher-details';
 
   static Map<String, WidgetBuilder> routes = {
     splash: (_) => const SplashScreen(),
@@ -81,5 +91,12 @@ class AppRoutes {
 
     classDetails: (_) => const ClassDetails(),
 
+    teachers: (_) => const Teachers(),
+
+    addTeacher: (_) => const AddTeacher(),
+
+    editTeacher: (_) => const EditTeacher(),
+
+    teacherDetails: (_) => const TeacherDetails(),
   };
 }

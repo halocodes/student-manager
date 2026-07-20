@@ -39,6 +39,7 @@ dependencies:
   dio: ^5.10.0
   liquid_pull_to_refresh: ^3.0.1
   shimmer: ^3.0.0
+  google_fonts: ^8.2.0
 
 dev_dependencies:
   flutter_test:

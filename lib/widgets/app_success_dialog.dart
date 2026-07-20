@@ -63,7 +63,8 @@ class AppSuccessDialog extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: FilledButton(
-              onPressed: onPressed ??
+              onPressed:
+                  onPressed ??
                   () {
                     Navigator.pop(context);
                   },

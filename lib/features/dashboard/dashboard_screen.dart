@@ -20,17 +20,16 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-
-
-@override
   @override
   void initState() {
     super.initState();
 
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      context.read<StudentProvider>().fetchStudents(refresh: true);
+      final provider = context.read<StudentProvider>();
+      if (provider.students.isEmpty) {
+        provider.fetchStudents();
+      }
     });
   }
 
@@ -39,23 +38,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final provider = context.watch<StudentProvider>();
 
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: AppPadding.page,
-          child: LiquidPullToRefresh(
-            onRefresh: () => provider.fetchStudents(refresh: true),
-            color: context.color.primary,
-            backgroundColor: Colors.white,
-            height: 80,
-            springAnimationDurationInMilliseconds: 300,
-            showChildOpacityTransition: true,
+      body: LiquidPullToRefresh(
+        onRefresh: () => provider.fetchStudents(refresh: true),
+        color: context.color.primary,
+        backgroundColor: Colors.white,
+        height: 100,
+        springAnimationDurationInMilliseconds: 300,
+        showChildOpacityTransition: true,
+        child: SafeArea(
+          child: Padding(
+            padding: AppPadding.page,
+
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                Text(
-                  'Hello, Welcome Back 👋',
-                  style: AppTextStyle.headline1,
-                ),
+                Text('Hello, Welcome Back 👋', style: AppTextStyle.headline1),
 
                 const SizedBox(height: 4),
 
@@ -79,20 +76,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       icon: Icons.people,
                       title: 'Students',
                       value: provider.allStudents.length.toString(),
-                      onTap: () =>  Navigator.of(context).pushNamed('/students')
+                      onTap: () => Navigator.of(context).pushNamed('/students'),
                     ),
-                     AppCard(
+                    AppCard(
                       icon: Icons.class_,
                       title: 'Classes',
                       value: '12',
-                      onTap: (){
+                      onTap: () {
                         Navigator.pushNamed(context, '/classes');
                       },
                     ),
-                    const AppCard(
+                    AppCard(
                       icon: Icons.person_add,
                       title: 'Teachers',
                       value: '18',
+                      onTap: () {
+                        Navigator.pushNamed(context, AppRoutes.teachers);
+                      },
                     ),
                     const AppCard(
                       icon: Icons.bar_chart,
@@ -106,17 +106,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                 Row(
                   children: [
-                    Text(
-                      'Recent Students',
-                      style: AppTextStyle.headline3,
-                    ),
+                    Text('Recent Students', style: AppTextStyle.headline3),
                     const Spacer(),
                     GestureDetector(
                       onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          AppRoutes.students,
-                        );
+                        Navigator.pushNamed(context, AppRoutes.students);
                       },
                       child: Text(
                         'View All',
@@ -146,8 +140,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: 4,
-        separatorBuilder: (_, _) =>
-            const SizedBox(height: AppSpacing.md),
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
         itemBuilder: (_, _) => const StudentTileShimmer(),
       );
     }
@@ -157,10 +150,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       return SizedBox(
         height: 250,
         child: Center(
-          child: Text(
-            provider.error!,
-            textAlign: TextAlign.center,
-          ),
+          child: Text(provider.error!, textAlign: TextAlign.center),
         ),
       );
     }
@@ -169,9 +159,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (provider.students.isEmpty) {
       return const SizedBox(
         height: 250,
-        child: Center(
-          child: Text('No Students Found'),
-        ),
+        child: Center(child: Text('No Students Found')),
       );
     }
 
@@ -179,9 +167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return ListView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
-      itemCount: provider.students.length > 3
-          ? 3
-          : provider.students.length,
+      itemCount: provider.students.length > 3 ? 3 : provider.students.length,
       itemBuilder: (context, index) {
         final student = provider.allStudents[index];
 

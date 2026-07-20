@@ -10,8 +10,10 @@ import 'package:student_manager/core/constants/padding.dart';
 import 'package:student_manager/core/extensions/context_extension.dart';
 import 'package:student_manager/features/class/students/models/student.dart';
 import 'package:student_manager/features/class/students/state/student_provider.dart';
+import 'package:student_manager/widgets/app_back_button.dart';
 import 'package:student_manager/widgets/app_button.dart';
 import 'package:student_manager/widgets/app_drop_down.dart';
+import 'package:student_manager/widgets/app_image_picker_avatar.dart';
 import 'package:student_manager/widgets/app_success_dialog.dart';
 import 'package:student_manager/widgets/app_text_field.dart';
 
@@ -44,8 +46,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
     );
 
     if (result != null) {
-      dobController.text =
-          '${result.year} / ${result.month} / ${result.day}';
+      dobController.text = '${result.year} / ${result.month} / ${result.day}';
     }
   }
 
@@ -58,8 +59,7 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
     );
 
     if (result != null) {
-      dJController.text =
-          '${result.year} / ${result.month} / ${result.day}';
+      dJController.text = '${result.year} / ${result.month} / ${result.day}';
     }
   }
 
@@ -67,8 +67,9 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
 
   void _pickImage() async {
     final imagePicker = ImagePicker();
-    final pickedImage =
-        await imagePicker.pickImage(source: ImageSource.gallery);
+    final pickedImage = await imagePicker.pickImage(
+      source: ImageSource.gallery,
+    );
 
     if (pickedImage != null) {
       setState(() {
@@ -78,30 +79,12 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
   }
 
   final List<DropdownMenuItem<String>> items = [
-    const DropdownMenuItem(
-      value: 'Grade 7',
-      child: Text('Grade 7'),
-    ),
-    const DropdownMenuItem(
-      value: 'Grade 8',
-      child: Text('Grade 8'),
-    ),
-    const DropdownMenuItem(
-      value: 'Grade 9',
-      child: Text('Grade 9'),
-    ),
-    const DropdownMenuItem(
-      value: 'Grade 10',
-      child: Text('Grade 10'),
-    ),
-    const DropdownMenuItem(
-      value: 'Grade 11',
-      child: Text('Grade 11'),
-    ),
-    const DropdownMenuItem(
-      value: 'Grade 12',
-      child: Text('Grade 12'),
-    ),
+    const DropdownMenuItem(value: 'Grade 7', child: Text('Grade 7')),
+    const DropdownMenuItem(value: 'Grade 8', child: Text('Grade 8')),
+    const DropdownMenuItem(value: 'Grade 9', child: Text('Grade 9')),
+    const DropdownMenuItem(value: 'Grade 10', child: Text('Grade 10')),
+    const DropdownMenuItem(value: 'Grade 11', child: Text('Grade 11')),
+    const DropdownMenuItem(value: 'Grade 12', child: Text('Grade 12')),
   ];
 
   @override
@@ -119,43 +102,18 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  AppBackButton(),
+                  SizedBox(height: AppSpacing.lg),
+
                   Align(
                     alignment: Alignment.center,
                     child: Stack(
                       children: [
-                        CircleAvatar(
-                          radius: 60,
-                          backgroundImage: selectedImage != null
-                              ? FileImage(selectedImage!)
+                        AppImagePickerAvatar(
+                          onTap: _pickImage,
+                          image: selectedImage != null
+                              ? AssetImage(selectedImage!.path)
                               : null,
-                          child: selectedImage == null
-                              ? const Icon(Icons.person, size: 100)
-                              : null,
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: Container(
-                            height: AppSpacing.huge,
-                            width: AppSpacing.huge,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                width: 1,
-                                color: AppColors.surface,
-                              ),
-                              color: context.color.primary,
-                              borderRadius:
-                                  BorderRadius.circular(AppRadius.md),
-                            ),
-                            child: GestureDetector(
-                              onTap: _pickImage,
-                              child: Icon(
-                                Icons.camera,
-                                color: context.color.surface,
-                                size: 20,
-                              ),
-                            ),
-                          ),
                         ),
                       ],
                     ),
@@ -330,41 +288,51 @@ class _AddStudentScreenState extends State<AddStudentScreen> {
                         selectedGrade = value;
                       });
                     },
-                    
                   ),
 
                   SizedBox(height: AppSpacing.huge),
 
                   AppButton(
                     isLoading: watchProvider.isCreating,
-                    text: watchProvider.isCreating ? 'Saving...' : 'Save Student',
-                    onPressed: () async{
+                    text: watchProvider.isCreating
+                        ? 'Saving...'
+                        : 'Save Student',
+                    onPressed: () async {
                       if (_formKey.currentState!.validate()) {
-                      final student = Student(
-                        name: fullNameController.text.trim(),
-                        email: emailController.text.trim(),
-                        address: addressController.text.trim(),
-                        phone: phoneController.text.trim(),
-                        joinedDate: dJController.text.trim(),
-                        gaurdianName: guardianController.text.trim(),
-                        dateOfBirth: dobController.text.trim(),
-                        grade: selectedGrade!,
-                        imageUrl: selectedImage?.path,
-                      );
-                   final success = await readProvider.createStudent(student);
-                      if (success) {
-                        if (!context.mounted)return;
-                           Navigator.pop(context);
-                           showDialog(context: context, builder: (ctx){
-                      return AppSuccessDialog(title: 'Student Added', message: 'Student has been added successfully');
-                           });
-                           
-                        }else{
-                        if (!context.mounted) return;
+                        final student = Student(
+                          name: fullNameController.text.trim(),
+                          email: emailController.text.trim(),
+                          address: addressController.text.trim(),
+                          phone: phoneController.text.trim(),
+                          joinedDate: dJController.text.trim(),
+                          gaurdianName: guardianController.text.trim(),
+                          dateOfBirth: dobController.text.trim(),
+                          grade: selectedGrade!,
+                          imageUrl: selectedImage?.path,
+                        );
+                        final success = await readProvider.createStudent(
+                          student,
+                        );
+                        if (success) {
+                          if (!context.mounted) return;
+                          Navigator.pop(context);
+                          showDialog(
+                            context: context,
+                            builder: (ctx) {
+                              return AppSuccessDialog(
+                                title: 'Student Added',
+                                message: 'Student has been added successfully',
+                              );
+                            },
+                          );
+                        } else {
+                          if (!context.mounted) return;
 
                           final messenger = ScaffoldMessenger.of(context);
                           messenger.hideCurrentMaterialBanner();
-                          messenger.showSnackBar(SnackBar(content: Text(watchProvider.error!)));
+                          messenger.showSnackBar(
+                            SnackBar(content: Text(watchProvider.error!)),
+                          );
                         }
                       }
                     },

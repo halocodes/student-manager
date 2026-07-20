@@ -12,7 +12,7 @@ class AppColors {
   static const accent = Color(0xFFF59E0B);
 
   // Light
-  static const background = Color.fromARGB(255, 249, 247, 253);
+  static const background = Color.fromARGB(255, 246, 246, 246);
   static const surface = Color(0xFFFFFFFF);
 
   // Dark
